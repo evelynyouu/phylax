@@ -345,26 +345,10 @@ export default function Landing() {
               className="year-grid"
             >
               <div id="year-copy" style={{ position: "relative", zIndex: "2" }}>
-                <p
-                  style={{
-                    margin: "0",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "10px",
-                    fontSize: "13px",
-                    fontWeight: "600",
-                    letterSpacing: "0.14em",
-                    textTransform: "uppercase",
-                    color: "#5E6B62",
-                  }}
-                >
-                  <span aria-hidden="true" style={{ width: "8px", height: "8px", background: "#D8959B" }} />
-                  Your year, printed
-                </p>
                 <h2
                   id="year-h"
                   style={{
-                    margin: "16px 0 0",
+                    margin: "0",
                     fontFamily: "var(--font-gloock), Georgia, serif",
                     fontWeight: "400",
                     fontSize: "clamp(54px, 7.4vw, 118px)",
@@ -606,30 +590,12 @@ export default function Landing() {
           style={{ position: "relative", background: "linear-gradient(180deg, #F7F3F5 0%, #EEF0E8 45%, #F7F3F5 100%)" }}
         >
           <div style={{ position: "relative", zIndex: "1", maxWidth: "1240px", margin: "0 auto", padding: "72px 24px 64px" }}>
-            <p
-              data-rv=""
-              className="rvf"
-              style={{
-                margin: "0",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "10px",
-                fontSize: "13px",
-                fontWeight: "600",
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
-                color: "#5E6B62",
-              }}
-            >
-              <span aria-hidden="true" style={{ width: "8px", height: "8px", background: "#829672" }} />
-              How it works
-            </p>
             <h2
               id="how-h"
               data-rv=""
               className="rvt"
               style={{
-                margin: "14px 0 0",
+                margin: "0",
                 fontFamily: "var(--font-gloock), Georgia, serif",
                 fontWeight: "400",
                 fontSize: "clamp(36px, 4.4vw, 60px)",
