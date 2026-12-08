@@ -4,7 +4,7 @@ Finds recurring charges, upcoming payments, and deadlines in your Gmail, and put
 
 **Live:** https://phylax-liart.vercel.app
 
-Phylax is a personal portfolio project. Its Google app is in Testing mode, so Gmail sign-in works only for accounts added as test users. To try it with your own inbox, run your own copy (below).
+Its Google app is in Testing mode, so Gmail sign-in works only for accounts added as test users. To try it with your own inbox, run your own copy (below).
 
 - **Subscriptions:** merchant, amount, cadence, next charge, price changes, and a cancel link.
 - **Coming up:** every expected charge over the next 60 days, including bills.
