@@ -18,14 +18,15 @@ import { config as proxyConfig } from "../proxy";
 const html = (el: React.ReactElement) => renderToStaticMarkup(el);
 
 describe("privacy and terms pages", () => {
-  it("render the privacy policy headings, its Last updated line and the contact placeholder as written", () => {
+  it("render the privacy policy headings, its Last updated line and the GitHub contact, with no placeholders left", () => {
     const page = html(<PrivacyPage />);
     expect(page).toContain("<h1>Phylax Privacy Policy</h1>");
     for (const h of ["Google API disclosure (Limited Use)", "What Phylax collects and why", "How to control and delete your data", "Contact"]) {
       expect(page).toContain(`<h2>${h}</h2>`);
     }
     expect(page).toContain("Last updated:");
-    expect(page).toContain("[CONTACT EMAIL]");
+    expect(page).toContain("github.com/evelynyouu/phylax/issues");
+    expect(page).not.toMatch(/\[[A-Z][A-Z ,./;:0-9]+\]/);
     expect(page).toContain("<table>");
     expect(page).toContain('href="https://developers.google.com/terms/api-services-user-data-policy"');
     expect(page).not.toContain("Draft for review");
@@ -58,7 +59,8 @@ describe("privacy and terms pages", () => {
     expect(page).toContain("<h1>Phylax Terms of Use</h1>");
     for (const h of ["1. What Phylax is", "2. Phylax never cancels anything for you", "14. Contact"]) expect(page).toContain(`<h2>${h}</h2>`);
     expect(page).toContain("Effective date:");
-    expect(page).toContain("[CONTACT EMAIL]");
+    expect(page).toContain("github.com/evelynyouu/phylax/issues");
+    expect(page).not.toMatch(/\[[A-Z][A-Z ,./;:0-9]+\]/);
     // The [APP URL]/privacy link points at this site's privacy page.
     expect(page).toContain('href="/privacy"');
     expect(page).not.toContain("Draft for review");

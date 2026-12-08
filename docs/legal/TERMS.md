@@ -2,9 +2,9 @@ Draft for review. Not legal advice.
 
 # Phylax Terms of Use
 
-Effective date: [EFFECTIVE DATE]
+Effective date: December 7, 2026
 
-These terms are an agreement between you and [DEVELOPER NAME] ("we", "us"), who runs Phylax at [APP URL]. By creating an account or using Phylax, you agree to these terms and to the [Privacy Policy]([APP URL]/privacy). If you do not agree, do not use Phylax.
+These terms are an agreement between you and the GitHub user evelynyouu ("we", "us"), who runs Phylax at https://phylax-liart.vercel.app. By creating an account or using Phylax, you agree to these terms and to the [Privacy Policy](https://phylax-liart.vercel.app/privacy). If you do not agree, do not use Phylax.
 
 ## 1. What Phylax is
 
@@ -24,21 +24,21 @@ Phylax shows information found in your emails. It is not financial, legal, tax o
 
 ## 5. Who can use Phylax
 
-You must be at least 13 years old to use Phylax. [OPTIONAL: Because Phylax deals with payment information, you may choose to require users to be 18 or older.] You may only connect a Gmail account that you own or are authorized to connect.
+You must be at least 13 years old to use Phylax. You may only connect a Gmail account that you own or are authorized to connect.
 
 ## 6. Your account
 
-Keep your password safe and tell us at [CONTACT EMAIL] if you think someone else has used your account. You are responsible for activity in your account.
+Keep your password safe and tell us on the issues page at https://github.com/evelynyouu/phylax/issues if you think someone else has used your account. You are responsible for activity in your account.
 
 ## 7. Acceptable use
 
 Do not:
 
 - connect someone else's Gmail account without their permission;
-- try to access another user's data, or test, probe or attack Phylax's security, except through responsible disclosure to [CONTACT EMAIL];
+- try to access another user's data, or test, probe or attack Phylax's security, except through responsible disclosure on the issues page at https://github.com/evelynyouu/phylax/issues;
 - overload the service, scrape it, or use bots or automated scripts against it;
 - use Phylax to break any law or Google's terms for Gmail;
-- copy, resell or reverse engineer the service, except as allowed by its source-code license [IF THE REPO IS PUBLIC, NAME THE LICENSE].
+- copy, resell or reverse engineer the service. The source code is public for viewing, but it has no open-source license, so all rights are reserved.
 
 ## 8. Google and other services
 
@@ -54,7 +54,7 @@ Phylax is provided "as is" and "as available", without warranties of any kind, e
 
 ## 11. Limitation of liability
 
-To the fullest extent the law allows, we are not liable for any indirect, incidental, special or consequential damages, or for any missed cancellation, missed payment, late fee, charge, or lost data, arising from your use of Phylax. Our total liability for any claim about Phylax is limited to [USD 0 / USD 50; CHOOSE WITH COUNSEL]. Some places do not allow these limits, so they may not apply to you.
+To the fullest extent the law allows, we are not liable for any indirect, incidental, special or consequential damages, or for any missed cancellation, missed payment, late fee, charge, or lost data, arising from your use of Phylax. Our total liability for any claim about Phylax is limited to USD 50. Some places do not allow these limits, so they may not apply to you.
 
 ## 12. Changes to these terms
 
@@ -62,11 +62,11 @@ We may update these terms. We will post the new version here with a new effectiv
 
 ## 13. Governing law
 
-These terms are governed by the laws of [STATE], United States, without regard to its conflict of law rules. Disputes will be handled in the courts of [COUNTY, STATE], unless the law where you live requires otherwise.
+These terms are governed by the laws of California, United States, without regard to its conflict of law rules. Disputes will be handled in the courts of Alameda County, California, unless the law where you live requires otherwise.
 
 ## 14. Contact
 
-[DEVELOPER NAME], [CONTACT EMAIL]
+GitHub user evelynyouu, issues at https://github.com/evelynyouu/phylax/issues
 
 ---
 

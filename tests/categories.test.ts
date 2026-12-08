@@ -37,7 +37,7 @@ describe("categories", () => {
     const store = memoryStore("cat");
     await runSync(store, undefined, undefined, { source: "fixtures" });
     const records = await store.loadRecords();
-    const d = buildDashboard(records, { categories: new Map([["netflix", "music"], ["pge", "housing"]]) });
+    const d = buildDashboard(records, { today: "2026-11-12", categories: new Map([["netflix", "music"], ["pge", "housing"]]) });
     expect(d.subscriptions.find((s) => s.merchantKey === "netflix")).toMatchObject({ category: "music", categoryChosen: true });
     expect(d.subscriptions.find((s) => s.merchantKey === "openai")).toMatchObject({ category: "software", categoryChosen: false });
     expect(d.due.find((x) => x.merchantKey === "pge")?.category).toBe("housing");

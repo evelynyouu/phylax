@@ -2,10 +2,10 @@ Draft for review. Not legal advice.
 
 # Phylax Privacy Policy
 
-Effective date: [EFFECTIVE DATE]
-Last updated: [EFFECTIVE DATE]
+Effective date: December 7, 2026
+Last updated: December 7, 2026
 
-Phylax is a free student project run by [DEVELOPER NAME] ("we", "us"). It is available at [APP URL]. It finds subscriptions, upcoming charges and bill deadlines in your Gmail and shows them to you. Phylax is not affiliated with Google.
+Phylax is a free student project run by the GitHub user evelynyouu ("we", "us"). It is available at https://phylax-liart.vercel.app. It finds subscriptions, upcoming charges and bill deadlines in your Gmail and shows them to you. Phylax is not affiliated with Google.
 
 This policy explains what Phylax collects, why, where it is kept, who it is shared with, how long it is kept, and how you can delete it. It is written to match how the app actually works today. If the app changes how it uses your Google data, we will update this policy and ask you to agree again before using your data in the new way.
 
@@ -92,7 +92,6 @@ We share data only with the service providers that run Phylax, and only for that
 | **Supabase** | Your account, sign-in sessions, and every saved record, choice and encrypted Gmail token | Database and sign-in | [Supabase DPA](https://supabase.com/legal/dpa), [subprocessors](https://supabase.com/legal/subprocessors) |
 | **Vercel** | All web traffic passes through Vercel, which runs the app's server code; Gmail data is processed in memory there during a scan | Hosting | [Vercel privacy notice](https://vercel.com/legal/privacy-policy), [Vercel trust center](https://security.vercel.com/) |
 | **Google** | Sign-in with Google, and the Gmail API that Phylax reads from | Sign-in and reading your billing email | [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy) |
-| **[EMAIL DELIVERY PROVIDER]** [INCLUDE IF A CUSTOM SMTP PROVIDER IS SET UP IN SUPABASE] | Your email address and the sign-up confirmation message | Sending account emails | [LINK] |
 
 ### No AI processing
 
@@ -104,7 +103,7 @@ We may disclose information if the law requires it, or to investigate security p
 
 ## Where data is stored
 
-Saved data is stored in a Supabase Postgres database in [SUPABASE REGION]. The app runs on Vercel in [VERCEL REGION]. Both are in the United States unless stated otherwise. [CONFIRM REGIONS IN THE SUPABASE AND VERCEL DASHBOARDS.]
+Saved data is stored in a Supabase Postgres database. The app runs on Vercel in Washington, D.C., USA (iad1).
 
 ## How long we keep data
 
@@ -113,15 +112,15 @@ Saved data is stored in a Supabase Postgres database in [SUPABASE REGION]. The a
 | Account, saved records, profile photo and your choices (including merchant categories) | Until you delete your account. You can remove your profile photo at any time. |
 | Gmail tokens | Until you disconnect Gmail or delete your account. While the Google app is in testing, Google also expires them after 7 days. |
 | Email text read during a scan | Only in memory for the length of the scan. Not saved. |
-| Vercel request logs | Kept by Vercel for a short period set by our plan [CONFIRM: 1 hour on the Hobby plan per https://vercel.com/docs/logs/runtime] |
-| Supabase sign-in logs and platform logs | Kept by Supabase for a period set by our plan [CONFIRM IN SUPABASE DASHBOARD] |
+| Vercel request logs | Kept by Vercel for about 1 hour (our plan's runtime log limit) |
+| Supabase sign-in logs and platform logs | Kept by Supabase for 1 day on the Free plan (7 days on Pro) |
 
 ## How to control and delete your data
 
 - **Disconnect Gmail** (in the app sidebar): Phylax asks Google to revoke its access and deletes the stored Gmail tokens. The records already found stay in your account until you delete it. If Google does not confirm the revocation, you can remove Phylax yourself at [Google Account permissions](https://myaccount.google.com/permissions).
 - **Delete account** (in the app sidebar, type "delete" to confirm): Phylax asks Google to revoke its Gmail access and permanently deletes your Phylax account, your Gmail connection, every saved record and every choice you made. This cannot be undone. Your Gmail itself is not changed. If Google does not confirm the revocation, your account is still deleted; you can then remove Phylax at [Google Account permissions](https://myaccount.google.com/permissions).
 - After deleting, you can also clear this site's data in your browser to remove anything saved in local storage.
-- To ask a question, get a copy of your data, or request deletion if you cannot sign in, email [CONTACT EMAIL]. We will reply within [NUMBER] days.
+- To ask a question, get a copy of your data, or request deletion if you cannot sign in, open an issue at https://github.com/evelynyouu/phylax/issues. We will reply within 30 days.
 
 ## How we protect data
 
@@ -136,7 +135,7 @@ No system is perfectly secure. If we learn of a breach that affects your persona
 
 ## Children
 
-Phylax is not for children under 13, and we do not knowingly collect information from them. If you believe a child under 13 has created an account, email [CONTACT EMAIL] and we will delete it.
+Phylax is not for children under 13, and we do not knowingly collect information from them. If you believe a child under 13 has created an account, open an issue at https://github.com/evelynyouu/phylax/issues and we will delete it.
 
 ## Changes to this policy
 
@@ -144,5 +143,5 @@ We will post any change here with a new "Last updated" date. If a change affects
 
 ## Contact
 
-[DEVELOPER NAME]
-[CONTACT EMAIL]
+GitHub user evelynyouu
+Issues: https://github.com/evelynyouu/phylax/issues

@@ -2,9 +2,17 @@
 
 Finds recurring charges, upcoming payments, and deadlines in your Gmail, and puts the cancel link from each company's own email next to the subscription.
 
+**Live:** https://phylax-liart.vercel.app
+
+Phylax is a personal portfolio project. Its Google app is in Testing mode, so Gmail sign-in works only for accounts added as test users. To try it with your own inbox, run your own copy (below).
+
 - **Subscriptions:** merchant, amount, cadence, next charge, price changes, and a cancel link.
 - **Coming up:** every expected charge over the next 60 days, including bills.
 - **Deadlines:** bills to pay, free trials about to convert, renewals you can still stop.
+- **Categories:** every subscription is sorted automatically (rules only, nothing sent to an outside service), and you can change any of them.
+- **Read-only and private:** Phylax can read Gmail but never send, label, or delete mail. It keeps only the billing facts, never the email text.
+
+Built with Next.js 16, Supabase (Auth, Postgres with row level security, Storage), the Gmail API, and Vercel.
 
 ## Set up your own copy
 
@@ -17,15 +25,16 @@ Phylax uses Supabase for accounts and storage, and Google for Gmail access.
 3. For development, turn off **Confirm email** (Authentication > Sign In / Providers > Email), so new accounts can sign in at once.
 4. In the SQL Editor, run every file in `supabase/migrations/`, in filename order: `20261110000000_init.sql`, `20261111000000_gmail_needs_reconnect.sql`, then the three newer ones: `20261112000000_semiannual_cadence.sql`, `20261112000001_merchant_categories.sql` and `20261112000002_avatars.sql` (the last creates the private `avatars` storage bucket).
 5. Only for `npm run test:db`: create two users in Authentication > Users with auto confirm on, then set `SUPABASE_TEST_EMAIL_A`, `SUPABASE_TEST_EMAIL_B` and `SUPABASE_TEST_PASSWORD` (the same password for both).
-6. Password reset emails a code instead of a link. In Authentication > Email Templates > "Reset Password", make the body include the code `{{ .Token }}` and remove the link, for example: "Your Phylax code is {{ .Token }}. It expires in one hour." Use "Phylax" (not "Subwatch") in every template.
+6. Password reset emails a code instead of a link. This needs custom SMTP (Authentication > Emails > SMTP Settings): without it, Supabase sends only to your project's team members and will not let you edit templates. Then, in Authentication > Email Templates > "Reset Password", make the body include the code `{{ .Token }}` and remove the link, for example: "Your Phylax code is {{ .Token }}. It expires in one hour." Use "Phylax" (not "Subwatch") in every template.
 7. Keep **Secure email change** on (Authentication > Sign In / Providers > Email). An email change then needs confirmation from both the old and the new address.
 8. In the same Authentication settings, turn on **Secure password change**, so changing a password needs a recent sign-in.
 
 ### 2. Google Cloud
 
 1. Create a project and enable the **Gmail API**.
-2. Configure the OAuth consent screen (External). Add the scope `.../auth/gmail.readonly` and add your own address as a test user.
-3. Create an **OAuth client ID** of type Web application with two redirect URIs: `http://127.0.0.1:3000/api/auth/callback` (Gmail connection) and your Supabase callback, `https://<ref>.supabase.co/auth/v1/callback` (Google sign-in).
+2. Configure the OAuth consent screen (External). Add the scopes `.../auth/gmail.readonly`, `openid`, `email` and `profile`, and add every person who will sign in as a test user.
+3. Create an **OAuth client ID** of type Web application with these redirect URIs: `http://127.0.0.1:3000/api/auth/callback` (local), `${APP_URL}/api/auth/callback` for each deployed URL, and your Supabase callback, `https://<ref>.supabase.co/auth/v1/callback`.
+4. In Supabase (Authentication > Sign In / Providers > Google), enable Google with the same client ID and secret. "Sign up with Google" signs in with Google's ID token, so Supabase must accept this client ID.
 
 ### 3. Environment
 
@@ -46,13 +55,13 @@ Copy `.env.example` to `.env.local` and fill it in. `TOKEN_ENC_KEY` is 64 hex ch
 
 ### Deploy
 
-This is a manual checklist; nothing here is automated.
+Production runs on Vercel and redeploys on every push to `main`. To deploy your own copy:
 
-1. Import the repo in Vercel. Pick the same region for Supabase and your host, so each database call stays short.
-2. Set every variable from `.env.example`, with `APP_URL` set to the Vercel URL. Leave out the local-only ones: `EVAL_OWNER_USER_ID`, the `SUPABASE_TEST_*` values, and `ANTHROPIC_API_KEY`.
+1. Import the repo in Vercel (or run `npx vercel link`). Pick the same region for Supabase and your host, so each database call stays short.
+2. Set every variable from `.env.example`, with `APP_URL` set to the production URL (no trailing slash). Leave out the local-only ones: `EVAL_OWNER_USER_ID`, the `SUPABASE_TEST_*` values, and `ANTHROPIC_API_KEY`.
 3. Add `${APP_URL}/api/auth/callback` to the Google OAuth client's redirect URIs.
-4. Add `${APP_URL}/auth/callback` to Supabase Authentication > URL Configuration > Redirect URLs, and set the Supabase Site URL to `APP_URL`.
-5. Sign up on the live URL, connect Gmail, and confirm the first scan finishes. If it times out, note your plan's function duration limit under Known limits (sync resumes from stored records on the next run).
+4. In Supabase Authentication > URL Configuration, set the Site URL to `APP_URL` and add `${APP_URL}/**` to Redirect URLs. Keep `http://127.0.0.1:3000/**` for local work.
+5. Sign up on the live URL with a test user, connect Gmail, and confirm the first scan finishes. Sync allows up to 300 seconds (`maxDuration` in `app/api/sync/route.ts`) and resumes from stored records if a long first scan runs out of time.
 
 ## How it works
 
@@ -118,10 +127,10 @@ rm -rf data/eval      # delete the corpus when you are done
 - Merchants outside the alias table are named from the sender's display name, so a product sold by a larger company (YouTube Premium) shows under the company (Google).
 - Amounts are in the currency symbol found in the email. There is no conversion.
 - Relative dates such as "this Thursday" are not parsed.
-- There is no forgot-password flow yet.
+- Forgot password sends its code only once custom SMTP is set up in Supabase (see Supabase step 6).
 - Email confirmation links work only in the same browser that signed up.
 - While the Google app is in "Testing" status, it allows up to 100 listed test users, and Google expires Gmail refresh tokens after 7 days. The dashboard then shows **Reconnect Gmail** and keeps your list.
 - `gmail.readonly` is a restricted scope, so a public launch needs Google's restricted-scope verification and security assessment.
 - Free Supabase projects pause after about a week idle.
 - One sync runs per server process. On a host with several instances, a second sync may run in parallel.
-- A long first scan can hit your host's function duration limit; sync resumes from stored records on the next run.
+- A first scan longer than 300 seconds stops at the function limit; sync resumes from stored records on the next run.
